@@ -16,7 +16,7 @@ if __name__ == "__main__":
 
     data.index = data.index.astype(int)
 
-    data = data.replace({'k': '*1e3', 'M': '*1e6','B':'*1e9'}, regex=True)
+    data = data.replace({'k': '*1e3', 'M': '*1e6', 'B': '*1e9'}, regex=True)
     data = data.map(lambda x: pd.eval(x) if isinstance(x, str) else x)
 
     plot = data.plot(
