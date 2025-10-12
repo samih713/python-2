@@ -1,9 +1,6 @@
-import matplotlib
 import matplotlib.pyplot as plt
 from load_csv import load_csv
 
-
-matplotlib.use('Agg')  # Use non-interactive backend
 
 if __name__ == "__main__":
     """
@@ -32,5 +29,4 @@ if __name__ == "__main__":
     plot.set_xlabel("Year")
     plot.set_ylabel("Life expectancy")
 
-    plt.tight_layout()
-    plt.savefig("uae_life_expectancy.png")
+    plt.show()

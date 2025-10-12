@@ -1,12 +1,7 @@
-import matplotlib
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, MultipleLocator
 from load_csv import load_csv
-
-
-matplotlib.use("Agg")  # Use non-interactive backend
-
 
 if __name__ == "__main__":
     data = load_csv("../assets/population_total.csv")
@@ -31,5 +26,4 @@ if __name__ == "__main__":
     plot.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x/1e6:.0f}M"))
     plot.yaxis.set_major_locator(MultipleLocator(20e6))
 
-    plt.tight_layout()
-    plt.savefig("comparison.png")
+    plt.show() 
