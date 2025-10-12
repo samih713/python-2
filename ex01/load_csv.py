@@ -11,6 +11,9 @@ def load_csv(path: str) -> pd.DataFrame:
     Returns:
     pd.DataFrame: The loaded DataFrame.
     """
-    data = pd.read_csv(path)
-    print(f"Loading dataset of dimensions {data.shape}")
-    return data
+    try:
+        data = pd.read_csv(path)
+        print(f"Loading dataset of dimensions {data.shape}")
+        return data
+    except Exception as e:
+        print(e)
