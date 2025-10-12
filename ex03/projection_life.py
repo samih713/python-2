@@ -5,10 +5,9 @@ from matplotlib.ticker import FuncFormatter, MultipleLocator
 from load_csv import load_csv
 
 if __name__ == "__main__":
+    gdb = "../assets/income_per_person_gdppercapita_ppp_inflation_adjusted.csv"
     try:
-        df_income_per_gdb = load_csv(
-            "../assets/income_per_person_gdppercapita_ppp_inflation_adjusted.csv"
-        )
+        df_income_per_gdb = load_csv(gdb)
         df_life_expectancy = load_csv("../assets/life_expectancy_years.csv")
 
         income = df_income_per_gdb.set_index("country")
@@ -37,7 +36,9 @@ if __name__ == "__main__":
         ax.set_ylabel("Life Expectancy")
         ax.set_title("1900")
 
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"${x/1e3:,.0f}k"))
+        ax.xaxis.set_major_formatter(
+            FuncFormatter(lambda x, _: f"${x/1e3:,.0f}k")
+        )
         ax.yaxis.set_major_locator(MultipleLocator(5))
 
         plt.tight_layout()

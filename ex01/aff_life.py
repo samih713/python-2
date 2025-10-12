@@ -11,7 +11,10 @@ if __name__ == "__main__":
         uae = load_csv("../assets/life_expectancy_years.csv")
 
         # filter the dataframe for United Arab Emirates
-        uae = uae[uae["country"] == "United Arab Emirates"].drop(columns="country")
+        uae = uae[
+            uae["country"] == "United Arab Emirates"
+        ].drop(columns="country")
+
         uae = uae.T
         # prepare columns
         uae = uae.reset_index()
